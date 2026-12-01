@@ -86,24 +86,22 @@ ARG APACHE_LOG_DIR=/var/log/apache2
 ARG DEBIAN_FRONTEND=noninteractive
 ARG TZ=Etc/UTC
 
-RUN apt update && apt install -y \
+RUN apt update && apt install -y --no-install-recommends \
   apache2 \
+  fonts-urw-base35 \
   libfreetype6 \
   libgmp10 \
   libicu76 \
   libldap2 \
+  libmagickcore-7.q16-10-extra \
   libmagickwand-7.q16-10 \
-  libmagickwand-7.q16hdri-10 \
   libmemcached11t64 \
   libpng16-16t64 \
   libpq5 \
-  libwebm1 \
   libwebp7 \
   libwebpmux3 \
-  libwebsockets19t64 \
   libzip5 \
   mariadb-client \
-  npm \
   redis-tools \
   ssl-cert \
   supervisor \
@@ -112,7 +110,8 @@ RUN apt update && apt install -y \
   zlib1g \
   && wget -q https://downloads.rclone.org/rclone-current-linux-amd64.deb \
   && dpkg -i ./rclone-current-linux-amd64.deb \
-  && rm ./rclone-current-linux-amd64.deb
+  && rm ./rclone-current-linux-amd64.deb \
+  && rm -rf /var/lib/apt/lists/*
 
 ## Apache: serve via mpm_event + php-fpm over a unix socket (mod_php is gone).
 RUN a2dismod -f mpm_prefork mpm_worker 2>/dev/null; \
