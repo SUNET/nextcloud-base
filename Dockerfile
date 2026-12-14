@@ -1,6 +1,6 @@
 ARG PHP_BASE_IMAGE=php:8.5.13-fpm-trixie
 FROM ${PHP_BASE_IMAGE} as build
-ARG nc_download_url=https://download.nextcloud.com/.customers/server/34.0.6-71df2c2e/nextcloud-34.0.6-enterprise.zip
+ARG nc_download_url=https://download.nextcloud.com/.customers/server/34.0.7-1918b25b/nextcloud-34.0.7-enterprise.zip
 ARG DEBIAN_FRONTEND=noninteractive
 ARG TZ=Etc/UTC
 RUN { \
