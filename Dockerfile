@@ -1,4 +1,4 @@
-ARG PHP_BASE_IMAGE=php:8.5.13-fpm-trixie
+ARG PHP_BASE_IMAGE=php:8.5.14-fpm-trixie
 FROM ${PHP_BASE_IMAGE} as build
 ARG nc_download_url=https://download.nextcloud.com/.customers/server/34.0.7-1918b25b/nextcloud-34.0.7-enterprise.zip
 ARG DEBIAN_FRONTEND=noninteractive
