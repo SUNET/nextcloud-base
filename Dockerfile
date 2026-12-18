@@ -1,4 +1,4 @@
-FROM php:8.4.28-fpm-trixie as build
+FROM php:8.4.29-fpm-trixie as build
 ARG nc_download_url=https://download.nextcloud.com/.customers/server/33.0.10-5845f75b/nextcloud-33.0.10-enterprise.zip
 ARG DEBIAN_FRONTEND=noninteractive
 ARG TZ=Etc/UTC
